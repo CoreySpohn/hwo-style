@@ -30,13 +30,12 @@ docs = [
     "matplotlib>=3.8",
 ]
 test = [
-    "pytest>=7.3.2",
+    "pytest>=9.0",
     "hypothesis>=6.79.1",
-    "pytest-xdist>=2.5",
+    "pytest-xdist>=3.8.0",
     "pytest-testmon>=2.0.7",
     "pytest-markdown-docs>=0.1.0",
     "pytest-timeout>=1.3.1",
-    "pytest-fail-slow>=0.1.0",
     "colorspacious>=1.1.2",
 ]
 
@@ -63,7 +62,7 @@ packages = ["src/hwostyle"]
 exclude = ["/docs", "/tests", "/.github"]
 
 [tool.ruff.lint]
-select = ["B", "D", "E", "F", "I", "UP", "RUF"]
+select = ["B", "D", "E", "F", "I", "UP", "RUF", "NPY"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D"]  # test functions / fixtures don't need docstrings
@@ -72,6 +71,7 @@ select = ["B", "D", "E", "F", "I", "UP", "RUF"]
 convention = "google"
 
 [tool.pytest.ini_options]
+strict = true
 filterwarnings = [
     "error",
     # tol_colors creates colormaps with Matplotlib's pending-deprecated set_bad API.

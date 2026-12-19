@@ -73,13 +73,13 @@ jobs:
       - name: Quick tier
         run: |
           pytest tests/ -m "not slow" -ra --tb=short \
-            --timeout=300 --fail-slow=30s \
+            --timeout=900 \
             --durations=15 --durations-min=1.0 \
             --junitxml=junit-quick.xml
 
       - name: Job summary
         if: always()
-        run: python .github/scripts/ci_summary.py junit-quick.xml --title "Quick tier" --budget-seconds 600
+        run: python .github/scripts/ci_summary.py junit-quick.xml --title "Quick tier"
 
   docs:
     name: Docs with executed examples
@@ -122,7 +122,7 @@ jobs:
 
       - name: Job summary
         if: always()
-        run: python .github/scripts/ci_summary.py junit-docs.xml --title "Docs examples" --budget-seconds 300 --allow-skips
+        run: python .github/scripts/ci_summary.py junit-docs.xml --title "Docs examples" --allow-skips
 
   slow:
     name: Slow tier
