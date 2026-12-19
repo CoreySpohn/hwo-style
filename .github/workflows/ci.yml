@@ -27,6 +27,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 env:
+  # Hosted runner timings are not trusted. Time budgets are judged on the warm-cache cluster run.
+  TESTBUDGET_TIMING: report
   PYTHONHASHSEED: "0"
 
 jobs:
